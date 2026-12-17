@@ -65,7 +65,11 @@ All release files (including `SHA256SUMS.txt`, raw bootloaders, and generic firm
 
 1. Open your Shelly's local web UI (`http://<device-ip>`) → **Settings → Firmware** (or call the local `Shelly.Update` RPC with a local HTTP URL).
 2. Upload `takeover-<Model>.zip` and wait ~10 seconds without cutting power.
-3. Scan for Bluetooth devices: you should see **`ESP32-BLE-OTA`**, ready to accept your custom ESP32 firmware via the [`esp32-ble-ota` GATT protocol](https://github.com/etnz/esp32-ble-ota/blob/master/docs/OTA_PROTOCOL.md).
+3. Scan for Bluetooth devices: you should see **`ESP32-BLE-OTA`**. Flash your own ESP32 `.bin` firmware over BLE using the [`esp32-ble-ota` CLI](https://github.com/etnz/esp32-ble-ota/releases/latest) (prebuilt for Linux, Raspberry Pi, macOS, and Windows):
+
+   ```bash
+   esp32-ble-ota AA:BB:CC:DD:EE:FF path/to/your-firmware.bin
+   ```
 
 ---
 
@@ -82,7 +86,6 @@ You **do not need to know Rust or compile firmware** to help this project:
 
 ## Known Limitations
 
-- **No standalone BLE OTA uploader CLI yet:** After takeover, the device runs the `esp32-ble-ota` GATT service and is ready to receive firmware over Bluetooth, but a ready-to-run BLE uploader CLI is not yet shipped here or in `esp32-ble-ota`. For now, use a BLE client implementing the [`esp32-ble-ota` protocol](https://github.com/etnz/esp32-ble-ota/blob/master/docs/OTA_PROTOCOL.md).
 - **No automated dev-board test harness yet:** Validating new targets safely on a USB-C ESP32 dev board (simulating Shelly's `0x10000` partition table across both app slots) is currently a manual procedure documented in [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
 - **Classic ESP32 (Gen2 Xtensa) support is not yet implemented:** Current firmware targets RISC-V ESP32-C6 (Gen4) and ESP32-C3 (Gen3 / Plus Mini).
 
