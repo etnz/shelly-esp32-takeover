@@ -8,10 +8,15 @@
 #   make test                                      # Run host unit & fault-injection tests
 #   make clean                                     # Remove dist/ (keeps built bootloaders)
 
-TARGET       ?= esp32c6-8mb
-DEVICE       ?=
-OFFICIAL_REF ?=
-CARGO_FLAGS  ?=
+TARGET          ?= esp32c6-8mb
+DEVICE          ?=
+OFFICIAL_REF    ?=
+VERSION         ?=
+BUILD_ID        ?=
+BUILD_TIMESTAMP ?=
+CARGO_FLAGS     ?=
+
+SUPPORTED_TARGETS := esp32c6-8mb esp32c6-4mb esp32c3-8mb esp32c3-4mb
 
 FLASH_MODE   := dio
 FLASH_FREQ   := 80mhz
@@ -54,9 +59,13 @@ STAGE1_ELF     := firmware/stage1-migrator/target/$(RUST_TARGET)/release/stage1-
 STAGE1_BIN     := $(DIST_DIR)/stage1-$(TARGET).bin
 PACKAGE_ZIP    := dist/takeover-$(DEVICE).zip
 
-OFFICIAL_REF_FLAG := $(if $(OFFICIAL_REF),--official-ref $(OFFICIAL_REF),)
+OFFICIAL_REF_FLAG    := $(if $(OFFICIAL_REF),--official-ref $(OFFICIAL_REF),)
+VERSION_FLAG         := $(if $(VERSION),--version $(VERSION),)
+BUILD_ID_FLAG        := $(if $(BUILD_ID),--build-id $(BUILD_ID),)
+BUILD_TIMESTAMP_FLAG := $(if $(BUILD_TIMESTAMP),--build-timestamp $(BUILD_TIMESTAMP),)
+PACKAGE_META_FLAGS   := $(OFFICIAL_REF_FLAG) $(VERSION_FLAG) $(BUILD_ID_FLAG) $(BUILD_TIMESTAMP_FLAG)
 
-.PHONY: all cli bootloader stage1 package test clean clean-bootloaders FORCE
+.PHONY: all cli bootloader stage1 package release test clean clean-bootloaders FORCE
 
 ifeq ($(DEVICE),)
 all: stage1
@@ -124,9 +133,29 @@ package: $(STAGE1_BIN) $(CLI)
 	$(CLI) package \
 		--device $(DEVICE) \
 		--firmware $(STAGE1_BIN) \
-		$(OFFICIAL_REF_FLAG) \
+		$(PACKAGE_META_FLAGS) \
 		-o $(PACKAGE_ZIP)
 	$(CLI) inspect $(PACKAGE_ZIP)
+
+# Build all supported targets, package every registered device, and stage release assets in dist/release/.
+release: $(CLI)
+	rm -rf dist/release
+	mkdir -p dist/release
+	cp bootloader/out/bootloader-*.bin dist/release/
+	@set -eu; \
+	for t in $(SUPPORTED_TARGETS); do \
+		$(MAKE) --no-print-directory TARGET=$$t stage1; \
+		cp dist/$$t/stage1-$$t.bin dist/$$t/ble-ota-final-$$t.bin dist/$$t/partition-table-$$t.bin dist/release/; \
+		for dev in $$($(CLI) list-devices --target $$t | awk 'NR > 2 { print $$1 }'); do \
+			$(CLI) package \
+				--device $$dev \
+				--firmware dist/$$t/stage1-$$t.bin \
+				$(PACKAGE_META_FLAGS) \
+				-o dist/release/takeover-$$dev.zip; \
+			$(CLI) inspect dist/release/takeover-$$dev.zip; \
+		done; \
+	done
+	cd dist/release && LC_ALL=C sha256sum *.zip *.bin > SHA256SUMS.txt
 
 test:
 	cargo test $(CARGO_FLAGS) --manifest-path crates/migration-core/Cargo.toml

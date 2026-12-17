@@ -1,0 +1,76 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: shelly-esp32-takeover
+
+    steps:
+      - name: Checkout shelly-esp32-takeover
+        uses: actions/checkout@v4
+        with:
+          path: shelly-esp32-takeover
+
+      - name: Checkout esp32-ble-ota sibling dependency
+        uses: actions/checkout@v4
+        with:
+          repository: etnz/esp32-ble-ota
+          path: esp32-ble-ota
+
+      - name: Install Rust toolchain & RISC-V targets
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: riscv32imac-unknown-none-elf,riscv32imc-unknown-none-elf
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            shelly-esp32-takeover/crates/migration-core
+            shelly-esp32-takeover/tools/shelly-takeover
+            shelly-esp32-takeover/firmware/ble-ota
+            shelly-esp32-takeover/firmware/stage1-migrator
+
+      - name: Run host unit & fault-injection tests
+        run: make test
+
+      - name: Build all targets and package release assets
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            VERSION="${GITHUB_REF_NAME#v}"
+          else
+            VERSION="0.0.0-${GITHUB_SHA::7}"
+          fi
+          NOW_ID="$(date -u +%Y%m%d-%H%M%S)"
+          NOW_ISO="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          make release \
+            VERSION="${VERSION}" \
+            BUILD_ID="${NOW_ID}/shelly-takeover-${VERSION}" \
+            BUILD_TIMESTAMP="${NOW_ISO}"
+          ls -lh dist/release/
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-assets
+          path: shelly-esp32-takeover/dist/release/*
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          files: shelly-esp32-takeover/dist/release/*
