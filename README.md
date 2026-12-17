@@ -28,9 +28,29 @@ After ~5–10 seconds, the device reboots and advertises itself over Bluetooth a
 
 ## Quick Start
 
-### 1. Check if your model is supported
+### 1. Download the `.zip` for your model
 
-Check the list of registered models in [registry/devices.toml](registry/devices.toml) (starting with the **Shelly 1 Mini Gen4** / `Mini1G4`, covering both Matter and Zigbee variants).
+| Model | Code | Target | Download |
+| --- | --- | --- | --- |
+| **Shelly 1 Mini Gen4** *(Matter & Zigbee)* | `S4SW-001X8EU` | `esp32c6-8mb` | [takeover-Mini1G4.zip](https://github.com/etnz/shelly-esp32-takeover/releases/latest/download/takeover-Mini1G4.zip) |
+| **Shelly 1PM Mini Gen4** | `S4SW-001P8EU` | `esp32c6-8mb` | [takeover-Mini1PMG4.zip](https://github.com/etnz/shelly-esp32-takeover/releases/latest/download/takeover-Mini1PMG4.zip) |
+| **Shelly PM Mini Gen4** | `S4PM-001P8EU` | `esp32c6-8mb` | [takeover-MiniPMG4.zip](https://github.com/etnz/shelly-esp32-takeover/releases/latest/download/takeover-MiniPMG4.zip) |
+| **Shelly 1 Gen4** | `S4SW-001X16EU` | `esp32c6-8mb` | [takeover-S1G4.zip](https://github.com/etnz/shelly-esp32-takeover/releases/latest/download/takeover-S1G4.zip) |
+| **Shelly 1PM Gen4** | `S4SW-001P16EU` | `esp32c6-8mb` | [takeover-S1PMG4.zip](https://github.com/etnz/shelly-esp32-takeover/releases/latest/download/takeover-S1PMG4.zip) |
+| **Shelly 2PM Gen4** | `S4SW-002P16EU` | `esp32c6-8mb` | [takeover-S2PMG4.zip](https://github.com/etnz/shelly-esp32-takeover/releases/latest/download/takeover-S2PMG4.zip) |
+| **Shelly Plug S Gen4** | `S4PL-00112EU` | `esp32c6-8mb` | [takeover-PlugSG4.zip](https://github.com/etnz/shelly-esp32-takeover/releases/latest/download/takeover-PlugSG4.zip) |
+| **Shelly 1 Mini Gen3** | `S3SW-001X8EU` | `esp32c3-8mb` | [takeover-Mini1G3.zip](https://github.com/etnz/shelly-esp32-takeover/releases/latest/download/takeover-Mini1G3.zip) |
+| **Shelly 1PM Mini Gen3** | `S3SW-001P8EU` | `esp32c3-8mb` | [takeover-Mini1PMG3.zip](https://github.com/etnz/shelly-esp32-takeover/releases/latest/download/takeover-Mini1PMG3.zip) |
+| **Shelly PM Mini Gen3** | `S3PM-001P8EU` | `esp32c3-8mb` | [takeover-MiniPMG3.zip](https://github.com/etnz/shelly-esp32-takeover/releases/latest/download/takeover-MiniPMG3.zip) |
+| **Shelly 1 Gen3** | `S3SW-001X16EU` | `esp32c3-8mb` | [takeover-S1G3.zip](https://github.com/etnz/shelly-esp32-takeover/releases/latest/download/takeover-S1G3.zip) |
+| **Shelly 1PM Gen3** | `S3SW-001P16EU` | `esp32c3-8mb` | [takeover-S1PMG3.zip](https://github.com/etnz/shelly-esp32-takeover/releases/latest/download/takeover-S1PMG3.zip) |
+| **Shelly 2PM Gen3** | `S3SW-002P16EU` | `esp32c3-8mb` | [takeover-S2PMG3.zip](https://github.com/etnz/shelly-esp32-takeover/releases/latest/download/takeover-S2PMG3.zip) |
+| **Shelly Plug S Gen3** | `S3PL-00112EU` | `esp32c3-8mb` | [takeover-PlugSG3.zip](https://github.com/etnz/shelly-esp32-takeover/releases/latest/download/takeover-PlugSG3.zip) |
+| **Shelly H&T Gen3** *(battery)* | `S3SN-0U12A` | `esp32c3-8mb` | [takeover-HTG3.zip](https://github.com/etnz/shelly-esp32-takeover/releases/latest/download/takeover-HTG3.zip) |
+| **Shelly Plus 1 Mini** | `SNSW-001X8EU` | `esp32c3-4mb` | [takeover-Plus1Mini.zip](https://github.com/etnz/shelly-esp32-takeover/releases/latest/download/takeover-Plus1Mini.zip) |
+| **Shelly Plus 1PM Mini** | `SNSW-001P8EU` | `esp32c3-4mb` | [takeover-Plus1PMMini.zip](https://github.com/etnz/shelly-esp32-takeover/releases/latest/download/takeover-Plus1PMMini.zip) |
+
+All release files (including `SHA256SUMS.txt`, raw bootloaders, and generic firmware `.bin` files) are on the [GitHub Releases](https://github.com/etnz/shelly-esp32-takeover/releases/latest) page. You can also package or build the `.zip` locally—see [Adding & Reporting Hardware](docs/HARDWARE.md) or [Architecture, Audit & Building from Source](docs/AUDIT_AND_BUILD.md).
 
 **Model not listed yet?** Because the takeover firmware does not interact with relays, sensors, or buttons, any Shelly built on one of the hardware configurations below will very likely work—it is just a matter of packaging, and you can help add it ([Adding & Reporting Hardware](docs/HARDWARE.md)):
 
@@ -41,11 +61,7 @@ Check the list of registered models in [registry/devices.toml](registry/devices.
 | **Gen2** *(Plus Mini)* | ESP32-C3, 4 MB | `esp32c3-4mb` |
 | **Gen2** *(Plus / Pro)* | ESP32, 4 MB / 8 MB | *planned* |
 
-### 2. Get the `.zip` for your exact model
-
-Download `takeover-<Model>.zip` (for example `takeover-Mini1G4.zip`) from the GitHub Releases page. You can also package or build the `.zip` locally—see [Adding & Reporting Hardware](docs/HARDWARE.md) or [Architecture, Audit & Building from Source](docs/AUDIT_AND_BUILD.md).
-
-### 3. Upload via Shelly's native OTA
+### 2. Upload via Shelly's native OTA
 
 1. Open your Shelly's local web UI (`http://<device-ip>`) → **Settings → Firmware** (or call the local `Shelly.Update` RPC with a local HTTP URL).
 2. Upload `takeover-<Model>.zip` and wait ~10 seconds without cutting power.
