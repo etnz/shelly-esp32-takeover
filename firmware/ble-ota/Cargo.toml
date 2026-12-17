@@ -1,0 +1,68 @@
+[package]
+name = "shelly-ble-ota-final"
+version = "0.1.0"
+edition = "2024"
+description = "Minimal, hardware-agnostic BLE GATT OTA-only final firmware for taken-over Shelly ESP32 devices"
+license = "MIT OR Apache-2.0"
+
+[[bin]]
+name = "ble-ota-final"
+path = "src/main.rs"
+
+[features]
+default = []
+
+esp32c6 = [
+    "esp32-ble-ota/esp32c6",
+    "esp-hal/esp32c6",
+    "esp-bootloader-esp-idf/esp32c6",
+    "esp-storage/esp32c6",
+    "esp-radio/esp32c6",
+    "esp-rtos/esp32c6",
+    "esp-backtrace/esp32c6",
+    "esp-println/esp32c6",
+]
+
+esp32c3 = [
+    "esp32-ble-ota/esp32c3",
+    "esp-hal/esp32c3",
+    "esp-bootloader-esp-idf/esp32c3",
+    "esp-storage/esp32c3",
+    "esp-radio/esp32c3",
+    "esp-rtos/esp32c3",
+    "esp-backtrace/esp32c3",
+    "esp-println/esp32c3",
+]
+
+[dependencies]
+# Local workspace dependency on etnz/esp32-ble-ota.
+# For standalone builds outside this workspace, switch to:
+#   esp32-ble-ota = { git = "https://github.com/etnz/esp32-ble-ota", rev = "822c50e" }
+esp32-ble-ota = { path = "../../../esp32-ble-ota" }
+
+bt-hci = "0.10"
+embassy-executor = "0.10"
+embassy-futures = "0.1"
+embassy-time = "0.5"
+esp-alloc = "0.11"
+esp-backtrace = { version = "0.20", features = ["panic-handler", "println"] }
+esp-bootloader-esp-idf = { version = "0.6", features = ["embedded-storage"] }
+esp-hal = { version = "1.2", features = ["rt", "unstable"] }
+esp-println = { version = "0.18", features = ["log-04"] }
+esp-radio = { version = "1.0.0-beta.1", features = ["ble", "unstable"] }
+esp-rtos = { version = "0.4", features = ["embassy", "esp-radio"] }
+esp-storage = { version = "0.10", features = ["embedded-storage", "bytewise-read", "critical-section"] }
+log = "0.4"
+static_cell = "2.1"
+trouble-host = { version = "0.8", default-features = false, features = ["default-packet-pool", "default-packet-pool-mtu-512", "extended-advertising", "gatt", "peripheral", "derive", "log"] }
+
+[profile.dev]
+opt-level = "s"
+
+[profile.release]
+opt-level = "s"
+codegen-units = 1
+debug = 2
+incremental = false
+lto = "fat"
+overflow-checks = false

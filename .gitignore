@@ -1,0 +1,6 @@
+target/
+**/target/
+dist/
+*.zip
+*.bin
+!bootloader/out/*.bin

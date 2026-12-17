@@ -1,0 +1,10 @@
+[package]
+name = "migration-core"
+version = "0.1.0"
+edition = "2024"
+description = "no_std integrity verification, collision-avoidance planning, and safe flash migration engine for shelly-esp32-takeover"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+md-5 = { version = "0.10", default-features = false }
+sha2 = { version = "0.10", default-features = false }

@@ -1,0 +1,21 @@
+[package]
+name = "shelly-takeover"
+version = "0.1.0"
+edition = "2024"
+description = "Standalone CLI tool for packaging, inspecting, and verifying Shelly ESP32 single-pass OTA takeover archives"
+license = "MIT OR Apache-2.0"
+
+[[bin]]
+name = "shelly-takeover"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.6", features = ["derive"] }
+crc32fast = "1.5"
+flate2 = "1.1"
+migration-core = { path = "../../crates/migration-core" }
+object = { version = "0.37", default-features = false, features = ["read_core", "elf"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+toml = "1.1"

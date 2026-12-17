@@ -1,0 +1,62 @@
+[package]
+name = "shelly-stage1-migrator"
+version = "0.1.0"
+edition = "2024"
+description = "Self-extracting Stage 1 migration firmware converting Shelly ESP32 devices to standard ESP-IDF bootloader, partition table, and BLE GATT OTA firmware"
+license = "MIT OR Apache-2.0"
+
+[[bin]]
+name = "stage1-migrator"
+path = "src/main.rs"
+
+[features]
+default = []
+
+# Target SoC selection (enable exactly one).
+esp32c6 = [
+    "esp-hal/esp32c6",
+    "esp-bootloader-esp-idf/esp32c6",
+    "esp-storage/esp32c6",
+    "esp-backtrace/esp32c6",
+    "esp-println/esp32c6",
+    "esp-rom-sys/esp32c6",
+]
+
+esp32c3 = [
+    "esp-hal/esp32c3",
+    "esp-bootloader-esp-idf/esp32c3",
+    "esp-storage/esp32c3",
+    "esp-backtrace/esp32c3",
+    "esp-println/esp32c3",
+    "esp-rom-sys/esp32c3",
+]
+
+# Target flash size profile (enable exactly one).
+flash-8mb = []
+flash-4mb = []
+
+[dependencies]
+critical-section = "1.2"
+esp-backtrace = { version = "0.20", features = ["panic-handler", "println"] }
+esp-bootloader-esp-idf = "0.6"
+esp-hal = { version = "1.2", features = ["rt", "unstable"] }
+esp-println = "0.18"
+esp-rom-sys = "0.1.5"
+esp-storage = { version = "0.10", features = ["critical-section"] }
+migration-core = { path = "../../crates/migration-core" }
+sha2 = { version = "0.10", default-features = false }
+
+[build-dependencies]
+migration-core = { path = "../../crates/migration-core" }
+sha2 = "0.10"
+
+[profile.dev]
+opt-level = "s"
+
+[profile.release]
+opt-level = "s"
+codegen-units = 1
+debug = 2
+incremental = false
+lto = "fat"
+overflow-checks = false

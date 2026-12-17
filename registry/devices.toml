@@ -1,0 +1,273 @@
+# Shelly Device Registry for shelly-esp32-takeover
+#
+# Maps individual Shelly product models to their generic MCU/flash Stage 1 binary
+# and the minimal identification metadata required by Shelly's stock OTA updater.
+#
+# Adding a new Shelly device requires NO firmware recompilation:
+#   1. Inspect an official Shelly OTA archive with:
+#        shelly-takeover inspect <official.zip>
+#   2. Add a [[device]] entry below with its `id` (manifest "name"), `platform`,
+#      `target` (<mcu>-<flash>), and optional `compatible` glob.
+#   3. Or package immediately without editing this file using:
+#        shelly-takeover package --from-official <official.zip> --firmware <stage1.bin> -o out.zip
+
+# ==============================================================================
+# Gen4 Devices (ESP32-C6, 8 MB Flash)
+# ==============================================================================
+
+[[device]]
+id = "Mini1G4"
+display_name = "Shelly 1 Mini Gen4"
+model = "S4SW-001X8EU"
+generation = "gen4"
+target = "esp32c6-8mb"
+platform = "esp32c6"
+compatible = "Mini1G4*"
+app_src = "Mini1G4.bin"
+app_ptn = "app_0"
+max_app_size = 0x300000
+status = "primary"
+notes = "Initial reference target. Compatible glob covers both Matter (Mini1G4) and Zigbee (Mini1G4ZB) variants."
+
+[[device]]
+id = "Mini1PMG4"
+display_name = "Shelly 1PM Mini Gen4"
+model = "S4SW-001P8EU"
+generation = "gen4"
+target = "esp32c6-8mb"
+platform = "esp32c6"
+compatible = "Mini1PMG4*"
+app_src = "Mini1PMG4.bin"
+app_ptn = "app_0"
+max_app_size = 0x300000
+status = "supported"
+
+[[device]]
+id = "MiniPMG4"
+display_name = "Shelly PM Mini Gen4"
+model = "S4PM-001P8EU"
+generation = "gen4"
+target = "esp32c6-8mb"
+platform = "esp32c6"
+compatible = "MiniPMG4*"
+app_src = "MiniPMG4.bin"
+app_ptn = "app_0"
+max_app_size = 0x300000
+status = "supported"
+
+[[device]]
+id = "S1G4"
+display_name = "Shelly 1 Gen4"
+model = "S4SW-001X16EU"
+generation = "gen4"
+target = "esp32c6-8mb"
+platform = "esp32c6"
+compatible = "S1G4*"
+app_src = "S1G4.bin"
+app_ptn = "app_0"
+max_app_size = 0x300000
+status = "supported"
+
+[[device]]
+id = "S1PMG4"
+display_name = "Shelly 1PM Gen4"
+model = "S4SW-001P16EU"
+generation = "gen4"
+target = "esp32c6-8mb"
+platform = "esp32c6"
+compatible = "S1PMG4*"
+app_src = "S1PMG4.bin"
+app_ptn = "app_0"
+max_app_size = 0x300000
+status = "supported"
+
+[[device]]
+id = "S2PMG4"
+display_name = "Shelly 2PM Gen4"
+model = "S4SW-002P16EU"
+generation = "gen4"
+target = "esp32c6-8mb"
+platform = "esp32c6"
+compatible = "S2PMG4*"
+app_src = "S2PMG4.bin"
+app_ptn = "app_0"
+max_app_size = 0x300000
+status = "supported"
+
+[[device]]
+id = "PlugSG4"
+display_name = "Shelly Plug S Gen4"
+model = "S4PL-00112EU"
+generation = "gen4"
+target = "esp32c6-8mb"
+platform = "esp32c6"
+compatible = "PlugSG4*"
+app_src = "PlugSG4.bin"
+app_ptn = "app_0"
+max_app_size = 0x300000
+status = "supported"
+
+# ==============================================================================
+# Gen3 Devices (ESP32-C3, 8 MB Flash)
+# ==============================================================================
+
+[[device]]
+id = "Mini1G3"
+display_name = "Shelly 1 Mini Gen3"
+model = "S3SW-001X8EU"
+generation = "gen3"
+target = "esp32c3-8mb"
+platform = "esp32c3"
+app_src = "Mini1G3.bin"
+app_ptn = "app_0"
+max_app_size = 0x220000
+status = "supported"
+
+[[device]]
+id = "Mini1PMG3"
+display_name = "Shelly 1PM Mini Gen3"
+model = "S3SW-001P8EU"
+generation = "gen3"
+target = "esp32c3-8mb"
+platform = "esp32c3"
+app_src = "Mini1PMG3.bin"
+app_ptn = "app_0"
+max_app_size = 0x220000
+status = "supported"
+
+[[device]]
+id = "MiniPMG3"
+display_name = "Shelly PM Mini Gen3"
+model = "S3PM-001P8EU"
+generation = "gen3"
+target = "esp32c3-8mb"
+platform = "esp32c3"
+app_src = "MiniPMG3.bin"
+app_ptn = "app_0"
+max_app_size = 0x220000
+status = "supported"
+
+[[device]]
+id = "S1G3"
+display_name = "Shelly 1 Gen3"
+model = "S3SW-001X16EU"
+generation = "gen3"
+target = "esp32c3-8mb"
+platform = "esp32c3"
+app_src = "S1G3.bin"
+app_ptn = "app_0"
+max_app_size = 0x220000
+status = "supported"
+
+[[device]]
+id = "S1PMG3"
+display_name = "Shelly 1PM Gen3"
+model = "S3SW-001P16EU"
+generation = "gen3"
+target = "esp32c3-8mb"
+platform = "esp32c3"
+app_src = "S1PMG3.bin"
+app_ptn = "app_0"
+max_app_size = 0x220000
+status = "supported"
+
+[[device]]
+id = "S2PMG3"
+display_name = "Shelly 2PM Gen3"
+model = "S3SW-002P16EU"
+generation = "gen3"
+target = "esp32c3-8mb"
+platform = "esp32c3"
+app_src = "S2PMG3.bin"
+app_ptn = "app_0"
+max_app_size = 0x220000
+status = "supported"
+
+[[device]]
+id = "PlugSG3"
+display_name = "Shelly Plug S Gen3"
+model = "S3PL-00112EU"
+generation = "gen3"
+target = "esp32c3-8mb"
+platform = "esp32c3"
+app_src = "PlugSG3.bin"
+app_ptn = "app_0"
+max_app_size = 0x220000
+status = "supported"
+
+[[device]]
+id = "HTG3"
+display_name = "Shelly H&T Gen3"
+model = "S3SN-0U12A"
+generation = "gen3"
+target = "esp32c3-8mb"
+platform = "esp32c3"
+app_src = "HTG3.bin"
+app_ptn = "app_0"
+max_app_size = 0x220000
+status = "supported"
+notes = "Battery-powered device: use USB power or manual wake-up during OTA, and flash a sleep-capable BLE firmware promptly afterward."
+
+# ==============================================================================
+# Gen2 (Plus / Pro) Devices — Planned Extensibility
+# ==============================================================================
+
+[[device]]
+id = "Plus1Mini"
+display_name = "Shelly Plus 1 Mini"
+model = "SNSW-001X8EU"
+generation = "gen2"
+target = "esp32c3-4mb"
+platform = "esp32c3"
+app_src = "Plus1Mini.bin"
+app_ptn = "app_0"
+max_app_size = 0x180000
+status = "planned"
+
+[[device]]
+id = "Plus1PMMini"
+display_name = "Shelly Plus 1PM Mini"
+model = "SNSW-001P8EU"
+generation = "gen2"
+target = "esp32c3-4mb"
+platform = "esp32c3"
+app_src = "Plus1PMMini.bin"
+app_ptn = "app_0"
+max_app_size = 0x180000
+status = "planned"
+
+[[device]]
+id = "Plus1"
+display_name = "Shelly Plus 1"
+model = "SNSW-001X16EU"
+generation = "gen2"
+target = "esp32-4mb"
+platform = "esp32"
+app_src = "Plus1.bin"
+app_ptn = "app_0"
+max_app_size = 0x180000
+status = "planned"
+
+[[device]]
+id = "Plus1PM"
+display_name = "Shelly Plus 1PM"
+model = "SNSW-001P16EU"
+generation = "gen2"
+target = "esp32-4mb"
+platform = "esp32"
+app_src = "Plus1PM.bin"
+app_ptn = "app_0"
+max_app_size = 0x180000
+status = "planned"
+
+[[device]]
+id = "Pro1"
+display_name = "Shelly Pro 1"
+model = "SPSW-001XE16EU"
+generation = "gen2"
+target = "esp32-8mb"
+platform = "esp32"
+app_src = "Pro1.bin"
+app_ptn = "app_0"
+max_app_size = 0x200000
+status = "planned"
